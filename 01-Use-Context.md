@@ -1,4 +1,7 @@
 The useContext hook is a feature in React that allows functional components to consume and access data from a context without having to use prop drilling.
+* To manage states we can use useState hook, however that's inside one component. 
+* We can pass the state from one component to another using props though
+* However to manage states globally so other components can access directly we need to use `useContext` hook  
 
 Context is a way to pass data down the component tree without having to manually pass props to every level. With useContext, you can access the data stored in the context from any child component that subscribes to it.
 
