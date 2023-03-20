@@ -29,3 +29,12 @@ found 0 vulnerabilities
 
 C:\Documents\git-codes><b> npm run dev</b>
 </pre>
+
+## Styling
+* Instead of spending more time on styling let's use a library
+* Install react bootstrap `npm install react-bootstrap bootstrap`
+* Add the below lines to `main.jsx` file in Vite project
+<pre>
+import '../node_modules/react-bootstrap/dist/react-bootstrap/'
+import '../node_modules/bootstrap/dist/css/bootstrap.css'
+</pre>
