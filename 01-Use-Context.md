@@ -1,38 +1,106 @@
 The useContext hook is a feature in React that allows functional components to consume and access data from a context without having to use prop drilling.
-* To manage states we can use useState hook, however that's inside one component. 
-* We can pass the state from one component to another using props though
+* To manage states we can use `useState` hook, however that's inside one component. 
+* We can pass the state from one component to another using `props` though
 * However to manage states globally so other components can access directly we need to use `useContext` hook  
+* Context is a way to pass data down the component tree without having to manually pass props to every level. 
+* With `useContext`, you can access the data stored in the context from any child component that subscribes to it.
 
-Context is a way to pass data down the component tree without having to manually pass props to every level. With useContext, you can access the data stored in the context from any child component that subscribes to it.
-
-Here's an example of how to use the useContext hook:
+## Basic Example
+In the below example component A is the parent of B, B is the parent of C and so on. 
+* So whatever we want to pass from one component to another component we will have to pass through the intermediate components
+* This is called prop drilling
+* If we want to pass some data from component A to component D directly then it's not possible
+<pre>
+     Component A
+          |
+          V
+     Component B
+          |
+          v
+     Component C
+          |
+          v
+     Component D
+</pre>
 
 ```js
-import React, { useContext } from 'react';
-import MyContext from './MyContext';
+//ChildA.jsx
+import React from 'react';
+import { ChildB } from './ChildB';
 
-function MyComponent() {
-  const myData = useContext(MyContext);
+export function ChildA() {
+  return (
+      <ChildB />
+  );
+}
+```
+
+```js
+//ChildB.jsx
+import React from 'react';
+import { ChildC } from './ChildC';
+
+export function ChildB() {
+  return (
+      <ChildC />
+  );
+}
+```
+
+```js
+//ChildC.jsx
+import React, { useContext } from "react";
+import { data1Context, data2Context } from "../../App";
+
+export function ChildC() {
+  const myName = useContext(data1Context);
+  const myAge = useContext(data2Context);
 
   return (
     <div>
-      <p>{myData}</p>
+      <h1>My name is {myName} & my age is {myAge}</h1>
     </div>
   );
 }
 ```
 
-In this example, MyContext is the context object created by the createContext function. The useContext hook takes in the context object and returns its value. This value can then be used within the component.
+```js
+//App.jsx
+import { createContext } from "react";
+import { ChildA } from "./usecontext/basic/ChildA";
 
-When the data in the context is updated, any component that is subscribed to it using the useContext hook will automatically re-render with the new data.
+const data1Context = createContext();
+const data2Context = createContext();
 
-Using the useContext hook can make your code cleaner and easier to read by avoiding prop drilling and reducing the need for intermediate components to pass data.
+function App() {
+  const name = "Biswajit";
+  const age = "36";
+
+
+  return (
+    <div className="App">
+      <data1Context.Provider value={name}>
+        <data2Context.Provider value={age}>
+          <ChildA />
+        </data2Context.Provider>
+      </data1Context.Provider>
+    </div>
+  );
+}
+
+export default App;
+export {data1Context,data2Context}
+```
+
+* In this example, data1Context, data2Context are the context objects created by the `createContext` function. 
+* The `useContext` hook takes in the context object and returns its value. This value can then be used within the component.
+* When the data in the context is updated, any component that is subscribed to it using the useContext hook will automatically re-render with the new data.
+* Using the useContext hook can make your code cleaner and easier to read by avoiding prop drilling and reducing the need for intermediate components to pass data.
 
 
 
 
-## Example
-Sure! Here's an example of how you can use the useContext hook in a real-world scenario:
+## Shopping Cart Example
 
 Let's say you're building an e-commerce website that sells different types of products. You want to keep track of the user's shopping cart across different pages of the website, so you decide to use a context object to store the cart data.
 
