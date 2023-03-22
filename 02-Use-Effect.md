@@ -4,8 +4,115 @@ The `useEffect` hook allows us to perform side effects in the functional compone
 * The useEffect hook takes two arguments: `a callback function` and `an array` of dependencies.
 * The callback function will be executed after the component has rendered, and it will be re-executed whenever any of the dependencies change.
 * If we pass an empty array as the second argument, the effect will only be executed once, when the component mounts.
+* In class component we had life cycle methods like componentDidMount, componentWillMount, componentDidUpdate, so useEffect can be considered as the combination of all those three life cycle methods.
 
-## Example
+
+## Syntax
+The useEffect hook takes two arguments - callback function, array of dependencies
+* The array of dependencies is optional, we can have only call back function also.
+```js
+    useEffect(callback_fn, array_of_dependecies);
+    
+    useEffect(()=>{}, [])
+
+    useEffect(()=>{}) //valid
+```
+
+## Do you see the useEffect is loading twice?
+* If you notice the useEffect is called twice as the component renders
+* The reason is in the dev server React strict mode mounts the server twice
+* Go to `main.jsx` or `index.js` and have the below code
+```js
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <App />
+  // <React.StrictMode>
+  //   <App />
+  // </React.StrictMode>,
+)
+```
+
+## Basic Example
+* As soon as the component loads it will print 'Component Mounted' in the console
+* The logic is as the component renders the `useEffect` will be called/invoked once
+* Now if we click the button, we will notice for every click the useEffect is called once
+* The logic is for every state change inside a component, the useEffect will be called
+* To summarize the useEffect is called at the `initial rendering`  & every `state change` in the component.
+```js
+import { React, useEffect, useState } from "react";
+
+const BasicEffect = () => {
+  const [count, setCounter] = useState(0);
+
+  useEffect(() => {
+    console.log("Component Mounted");
+  });
+
+  function updateCounter() {
+    setCounter(count + 1);
+  }
+
+  return (
+    <div>
+      <h1>Button clicked {count} times</h1>
+      <button onClick={updateCounter}>Click Me</button>
+    </div>
+  );
+};
+
+export default BasicEffect;
+```
+
+## Execute useEffect only once
+* If we want to execute useEffect only once when the component renders
+* Then we will have to use the dependency array
+* Keep the dependency array as empty `[]`, which means its not observing any state changes
+```js
+useEffect(() => {
+    console.log("Component Mounted");
+  },[]);
+```
+
+## Execute useEffect for state change
+* Lets say we have two states inside a component
+* And we want to execute useEffect for a specific state change
+* Then we need to mention the state in the dependency array
+* Here the useEffect will be called once during the component load and then every time the `change name` button is clicked
+* The useEffect will not be called when the `Change Count` button is clicked because the state `count` is not tied to the useEffect
+* The state `data` is tied to the useEffect so every time it changes the useEffect will be called.
+
+```js
+import { React, useEffect, useState } from "react";
+
+const BasicEffect = () => {
+  const [count, setCounter] = useState(0);
+  const [data, setData] = useState("Biswajit");
+
+  useEffect(() => {
+    console.log("Component Mounted");
+  }, [data]);
+
+  function updateCounter() {
+    setCounter(count + 1);
+  }
+
+  function updateName() {
+    data == "Biswajit" ? setData("Sundara") : setData("Biswajit");
+  }
+
+  return (
+    <div>
+      <h1>Button clicked {count} times</h1>
+      <button onClick={updateCounter}>Change Count</button>
+      <h1>Your name is {data}</h1>
+      <button onClick={updateName}>Change Name</button>
+    </div>
+  );
+};
+
+export default BasicEffect;
+``` 
+
+## Complex Example
 Here's an example of how you can use the useEffect hook to fetch data from an API and update the component's state:
 * In App.jsx just render the component
 * Here the `fetchPosts` function hits the API and fetches the data
