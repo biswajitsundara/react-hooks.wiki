@@ -62,7 +62,7 @@ const BasicEffect = () => {
 export default BasicEffect;
 ```
 
-## Execute useEffect only once
+## 1. Run useEffect only once
 * If we want to execute useEffect only once when the component renders
 * Then we will have to use the dependency array
 * Keep the dependency array as empty `[]`, which means its not observing any state changes
@@ -72,7 +72,7 @@ useEffect(() => {
   },[]);
 ```
 
-## Execute useEffect for state change
+## 2. Run useEffect conditionally (for state changes)
 * Lets say we have two states inside a component
 * And we want to execute useEffect for a specific state change
 * Then we need to mention the state in the dependency array
