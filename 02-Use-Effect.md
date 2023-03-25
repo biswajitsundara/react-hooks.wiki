@@ -62,6 +62,56 @@ const BasicEffect = () => {
 export default BasicEffect;
 ```
 
+## Complex Example
+Here's an example of how you can use the useEffect hook to fetch data from an API and update the component's state:
+* In App.jsx just render the component
+* Here the `fetchPosts` function hits the API and fetches the data
+* In the useEffect we can't use `await` directly or add `async` to useEffect function
+* So we will have to create another async function inside useEffect that will get the data and set the state.
+* We're also passing an empty array as the second argument to the useEffect hook to ensure that the effect is only executed once, when the component mounts.
+
+```js
+//MyComponent.jsx
+import React, { useState, useEffect } from "react";
+import { fetchPosts } from "./api.js";
+
+function MyComponent() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    async function getData() {
+      const data = await fetchPosts();
+      setData(data);
+    }
+
+    getData();
+  }, []);
+
+  if (!data) {
+    return <div>Loading...</div>;
+  }
+
+  return (
+    <div>
+      {data.map((item) => (
+        <div key={item.id}>{JSON.stringify(item)}</div>
+      ))}
+    </div>
+  );
+}
+
+export default MyComponent;
+```
+
+```js
+//api.js
+export async function fetchPosts() {
+  const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+  const data = await response.json();
+  return data;
+}
+```
+
 ## 1. Run useEffect only once
 * If we want to execute useEffect only once when the component renders
 * Then we will have to use the dependency array
@@ -112,29 +162,87 @@ const BasicEffect = () => {
 export default BasicEffect;
 ``` 
 
-## Complex Example
-Here's an example of how you can use the useEffect hook to fetch data from an API and update the component's state:
-* In App.jsx just render the component
-* Here the `fetchPosts` function hits the API and fetches the data
-* In the useEffect we can't use `await` directly or add `async` to useEffect function
-* So we will have to create another async function inside useEffect that will get the data and set the state.
-* We're also passing an empty array as the second argument to the useEffect hook to ensure that the effect is only executed once, when the component mounts.
+## 3. Run useEffect with cleanup
+* We can specify a cleanup function that will be called when the component unmounts 
+* or when the effect is re-run due to a change in dependencies.
+* The cleanup function is an optional second argument to the useEffect hook
+* and it should be a function that returns nothing. 
+* The purpose of this function is to clean up any resources that were created by the effect.
+
+### Basic Example
+* The cleanup function will be called when the component unmounts or when the effect is re-run.
+* It's important to note that if you don't provide a cleanup function, your effect will continue to run even after the component unmounts.
+* This can lead to memory leaks and other issues, so it's important to always provide a cleanup function when using useEffect.
 
 ```js
-//MyComponent.jsx
+import { React, useEffect, useState} from "react";
+
+const EffectCleanup = () => {
+
+  const [data, setData] = useState('on');
+
+  function toggle (){
+    data == 'on' ? setData('off') : setData('on')
+    console.log(data);
+  }
+ 
+  useEffect(() => {
+    // This is the effect function
+    console.log('Effect ran');
+
+    // This is the cleanup function
+    return () => {
+      console.log('Cleanup ran');
+    };
+
+  },[data]);
+
+ 
+  return (
+    <div>
+      <h1>Hello World</h1>
+      <button onClick={()=>toggle()}>Click me</button>
+    </div>
+  );
+};
+
+export default EffectCleanup;
+```
+
+### Real time Example
+* Let's say that you want to clean up the effect and cancel the API request if the component unmounts before the request has completed. 
+* In this example, we create an AbortController to be able to cancel the API request if the component unmounts before the request has completed.
+* We pass the controller's signal to the fetch function to enable the cancellation.
+* We also return a cleanup function from the effect that logs a message to the console and calls abort() on the controller to cancel the request.
+* With this cleanup function in place, if the component unmounts before the request has completed, 
+* The effect will be cleaned up and the request will be cancelled, preventing any potential memory leaks or other issues.
+
+```js
 import React, { useState, useEffect } from "react";
-import { fetchPosts } from "./api.js";
 
 function MyComponent() {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState(null);
 
   useEffect(() => {
-    async function getData() {
-      const data = await fetchPosts();
-      setData(data);
-    }
+    const abortController = new AbortController();
 
-    getData();
+    fetch("https://jsonplaceholder.typicode.com/posts/1", {
+      signal: abortController.signal,
+    })
+      .then((response) => response.json())
+      .then((data) => setData(data))
+      .catch((error) => {
+        if (error.name === "AbortError") {
+          console.log("Request aborted");
+        } else {
+          console.error(error);
+        }
+      });
+
+    return () => {
+      console.log("Cleaning up effect");
+      abortController.abort();
+    };
   }, []);
 
   if (!data) {
@@ -143,21 +251,11 @@ function MyComponent() {
 
   return (
     <div>
-      {data.map((item) => (
-        <div key={item.id}>{JSON.stringify(item)}</div>
-      ))}
+      <h1>{data.title}</h1>
+      <p>{data.body}</p>
     </div>
   );
 }
 
 export default MyComponent;
-```
-
-```js
-//api.js
-export async function fetchPosts() {
-  const response = await fetch("https://jsonplaceholder.typicode.com/posts");
-  const data = await response.json();
-  return data;
-}
 ```
