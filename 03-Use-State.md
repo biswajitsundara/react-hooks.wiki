@@ -71,3 +71,71 @@ function IncrementDecrement() {
 
 export default IncrementDecrement;
 ```
+
+## 3. Use State with Objects
+* If we want to manage an object state, we can pass an object as the initial state 
+* and use the `setState` function to update individual properties of the object
+* If we simply update `setPerson({name: 'Jane'})` then it will update the name field but remove the age property
+* This happens because use state doesn't merge the properties automatically.
+* So we use the spread operator `(...)` to create a copy of the person object and only update one property.
+* E.g `setPerson({...person,name: 'Jane'})`
+* We can have the initial state as empty object also `const [person, setPerson] = useState({ });`
+
+```js
+import React, { useState } from "react";
+
+const StateWithObject = () => {
+  const [person, setPerson] = useState({ name: "John", age: 30 });
+
+  const nameHandler = () => {
+    //setPerson({name: 'Jane'})
+    setPerson({ ...person, name: "Jane" });
+  };
+
+  const ageHandler = () => {
+    //setPerson({age: 22})
+    setPerson({ ...person, age: 22 });
+  };
+
+  return (
+    <div>
+      <p>Name: {person.name}</p>
+      <p>Age: {person.age}</p>
+      <p>{JSON.stringify(person)}</p>
+      <button onClick={ageHandler}>Update Age</button>
+      <button onClick={nameHandler}>Update Name</button>
+    </div>
+  );
+};
+
+export default StateWithObject;
+```
+## 4. Use State with Array
+* If we want to manage an array state, we can pass an array as the initial state and use the `setState` function to update the array.
+* The initial state can be an empty array like `const [items, setItems] = useState([]);`
+* If we set the state variable with only one value then it will override e.g `setItems(["grape"]);` will display only grape
+* So we use the spread operator (...) to create a copy of the existing array and add a new item to the end of the array 
+* e.g `setItems([...items, "grape"]);`
+
+
+```js
+import { useState } from "react";
+
+const StateWithArray = () => {
+  const [items, setItems] = useState(["bana", "mango", "apple"]);
+
+  const addItem = () => {
+    //setItems("grape");
+    setItems([...items, "grape"]);
+  };
+
+  return (
+    <div>
+      <p>{items.toString()}</p>
+      <button onClick={addItem}>Add Item</button>
+    </div>
+  );
+};
+
+export default StateWithArray;
+```
