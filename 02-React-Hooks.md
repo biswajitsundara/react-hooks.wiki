@@ -8,3 +8,15 @@ React Hooks are simple JavaScript functions that we can use to isolate the reusa
 * Must be imported to the component
 * Must be called at the top level of the component
 * Can not be conditional (we can't write hooks inside if else block)
+
+
+## Commonly used React Hooks
+* **useState**: Allows you to add state to functional components.
+* **useEffect**: To perform side effects, such as fetching data, after a component has rendered.
+* **useContext**: To consume context within a functional component.
+* **useRef**: To create a mutable reference that can be accessed from within a functional component.
+* **useReducer**: To manage complex state with actions and a reducer function, similar to Redux.
+* **useCallback**: To memorize a function so it only changes if its dependencies change.
+* **useMemo**: To memorize a value so it only changes if its dependencies change.
+* **useLayoutEffect**: Similar to useEffect, but it runs synchronously after all DOM mutations have been applied.
+* **useImperativeHandle**: To customize the instance value that is exposed to parent components when using the ref attribute with forwardRef.
