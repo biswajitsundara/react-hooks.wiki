@@ -6,8 +6,9 @@ React Hooks are simple JavaScript functions that we can use to isolate the reusa
 ## Rules for Hooks
 * Must be written inside function component
 * Must be imported to the component
-* Must be called at the top level of the component
+* Must be called at the top level of the component (not in loops, nested functions)
 * Can not be conditional (we can't write hooks inside if else block)
+* Call hooks inside react functions (not in java script functions)
 
 
 ## Commonly used React Hooks
