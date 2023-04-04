@@ -184,3 +184,21 @@ const Loading = () => {
  
 export default Loading;
 ```
+
+## 6. Use State with Initial Value
+* useState hook allows initial value/ state to be defined. 
+* 4 - is the initial state, or the initial value of "count"
+* count is the state variable
+* setCount is the method to manipulate state
+```js
+const [count, setCount] = useState(4)  
+```
+* If we directly initialize the state, then every time the component is rendered it will initialize the value.
+* E.g: refresh the page, you will see the count 4 is printed every time.
+* If we wish to set the value only once, then we will have to use a method in useState()
+```js
+const [count, setCount ] = useState(()=> {
+console.log('run a function');
+return 4;
+})
+```
