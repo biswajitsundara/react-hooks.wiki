@@ -5,6 +5,45 @@ useState is a built-in hook that allows you to add state to a functional compone
 * The useState hook takes an initial state value as its argument and returns an array with two elements: the current state value, and a function to update that state. 
 * You can use this function to update the state and trigger a re-render of the component.
 
+## How does it work?
+The 'useState' hook returns two things
+* It returns ['John Doe', f ]
+* Means it returns the state and a function through which we can set the state.
+* Here 'John Doe' is the initial value/ initial state.
+
+```js
+import React, {useState} from 'react';
+
+const BasicState = () => {
+  const name = useState("John Doe");
+  console.log(name);
+
+  return (
+      <h1>{name[0]}</h1>
+  );
+};
+
+export default BasicState;
+
+```
+
+```js
+import React, { useState } from "react";
+
+const BasicState = () => {
+  const [name, setName] = useState("John Doe");
+
+  return (
+    <div>
+      <h1>{name}</h1>
+      <button onClick={() => setName("Biswajit Sundara")}>Change Name</button>
+    </div>
+  );
+};
+
+export default BasicState;
+```
+
 ## 1. Basic State Example
 * Here we define a Counter component that uses the `useState` hook to keep track of the count. The initial state value is 0. 
 * We use `setCount` to update the count when the user clicks the "Increment" button.
