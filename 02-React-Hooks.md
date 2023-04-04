@@ -2,13 +2,30 @@ React Hooks are simple JavaScript functions that we can use to isolate the reusa
 * Hooks can be stateful and can manage side-effects. 
 * React provides a bunch of standard in-built hooks
 * E.g `useState` - To manage states. Returns a stateful value and an updater function to update it.
+* Hooks are only available after version 16.8.0
 
 ## Rules for Hooks
-* Must be written inside function component
+* Hooks can only be used inside Functional Components, can't use Hooks inside class components.
 * Must be imported to the component
-* Must be called at the top level of the component (not in loops, nested functions)
+* Don't call hooks inside nested functions, loops, conditions.
+* Must be called at the top level of the component
 * Can not be conditional (we can't write hooks inside if else block)
-* Call hooks inside react functions (not in java script functions)
+* Never call hooks from Regular Java Script functions, it should be called only from React Functional components.
+* A hook can call another hook.
+
+## Advantages
+The functional component doesn't need to be compiled like Class so bundle size is less. 
+* Also the this keyword is not required.
+* Clean code
+* Small bundle size (boosts performance)
+* Easy to test
+* Encapsulating side effects
+* Reusability
+
+## More about Hooks
+* We can create our own custom hooks also.
+* Usually hooks start with the prefix - use
+* If we want to know all the available hooks console.log(React) 
 
 ## 1. Hooks must be inside component
 The hooks must be defined inside the functional component
