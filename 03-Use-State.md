@@ -110,6 +110,14 @@ const StateWithObject = () => {
 
 export default StateWithObject;
 ```
+* It mostly depends on the use case to use an object or individual states.
+* So instead of having both name & age in an object we can have them as individual states also
+```js
+const [name, setName] = useState('John Doe')
+const [age, setAge] = useState(0)
+```
+
+
 ## 4. Use State with Array
 * If we want to manage an array state, we can pass an array as the initial state and use the `setState` function to update the array.
 * The initial state can be an empty array like `const [items, setItems] = useState([]);`
@@ -201,4 +209,24 @@ const [count, setCount ] = useState(()=> {
 console.log('run a function');
 return 4;
 })
+```
+
+## Use State Rules
+<b>useState inside blocks</b>
+* useState can't be placed in any code blocks. It should be at the top without any logic over it.
+* This can't be placed under control flow statements like ifElse, while/for loop etc
+* For the below example, it will throw an error useState can't have conditions.
+```js
+// This is incorrect
+if(true){
+  useState()
+}
+```
+<b>useState Execution</b>
+<br>useState hook executes in the same order
+
+```js
+useState() -- executes first
+useState()
+useState() -- executes last
 ```
