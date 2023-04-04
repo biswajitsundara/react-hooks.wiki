@@ -166,3 +166,4 @@ const [count, setCount] = useState(0);
 * **useMemo**: To memorize a value so it only changes if its dependencies change.
 * **useLayoutEffect**: Similar to useEffect, but it runs synchronously after all DOM mutations have been applied.
 * **useImperativeHandle**: To customize the instance value that is exposed to parent components when using the ref attribute with forwardRef.
+* **useDebugValue**: Helps to display a label in React Dev tools for custom hooks.
