@@ -139,3 +139,48 @@ const StateWithArray = () => {
 
 export default StateWithArray;
 ```
+
+## 5. Use State with Boolean types
+Lets say we want to render a message component while loading and then when its loaded load the actual component.
+
+```js
+import React, {useState} from 'react';
+
+const Loading = () => {
+
+    const[isLoading, setLoading] = useState(true);
+
+    return ( 
+    <>
+         <button onClick={()=>setLoading(!isLoading)}>Toggle Loading</button>
+        { isLoading ? <h1>Loading..</h1> : <h1>Data loaded</h1> } 
+    </>
+    );
+}
+ 
+export default Loading;
+```
+
+<b> With Previous State </b>
+* States are asynchronous so when we try to update the current state based on the previous state
+* Then there's no guarantee that it will update states correctly.
+* In the above example the current state depends on the previous state
+* So its not recommended to handle this way, instead we need to grab the previous state and then return the current state.
+
+```js
+import React, {useState} from 'react';
+
+const Loading = () => {
+
+    const[isLoading, setLoading] = useState(true);
+
+    return ( 
+    <>
+        <button onClick={()=> setLoading((prevState)=> ! prevState)}>Toggle Loading</button>
+        { isLoading ? <h1>Loading..</h1> : <h1>Data loaded</h1> } 
+    </>
+    );
+}
+ 
+export default Loading;
+```
