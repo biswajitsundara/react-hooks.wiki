@@ -3,7 +3,7 @@
 * When there are more states to manage inside a component, always go for `useReducer` hook
 * Some developers have a thumb rule like if the state count goes beyond 3 -5 then switch to useReducer.
 
-## The input
+## 1. The input
 The `useReducer` hook takes two arguments
 
 * **reducer (function)**: 
@@ -19,7 +19,7 @@ import { useReducer } from "react";
 const [state, dispatch] = useReducer(FormReducer, INITIAL_STATE);
 ```
 
-## The output
+## 2. The output
 The `useReducer` hook returns an array with two elements
 
 * **state**: 
@@ -39,6 +39,45 @@ const handleChange = (e) => {
   });
 };
 ```
+
+## 3. Example
+A simple example of a counter
+
+```js
+//CounterReducer.jsx
+
+export const counterReducer = (state, action) => {
+  switch (action.type) {
+    case "INCREMENT":
+      return state + 1;
+
+    case "DECREMENT":
+      return state - 1;
+
+    default:
+      return state;
+  }
+};
+```
+
+```js
+//Counter.jsx
+import { useReducer } from "react";
+import { counterReducer } from "./CounterReducer";
+
+const Counter = () => {
+
+    const [count, dispatch] = useReducer(counterReducer, 0)
+    return ( <>
+    <h2>Count: {count}</h2>
+    <button onClick={()=>dispatch({type: 'INCREMENT'})}>+</button>
+    <button onClick={()=>dispatch({type: 'DECREMENT'})}>-</button>
+    </> );
+}
+ 
+export default Counter;
+```
+
 
 * The typical pattern for using useReducer involves defining a reducer function outside the component 
 * and passing it as the first argument to useReducer. 
