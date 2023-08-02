@@ -1,8 +1,14 @@
-React Hooks are simple JavaScript functions that we can use to isolate the reusable part from a functional component. 
+React Hooks are functions provided by React that allows us to isolate the reusable part from a functional component.  
+
+* Hooks are only available after version 16.8.0
+* It's implemented to solve problems that arise when using class components.
+* Such as code duplication, complexity and difficulty in sharing stateful logic between components.
+* It simplifies the code and makes it more readable and maintainable.
+* Especially in cases where we have complex stateful logic or reusing logic between different components.
 * Hooks can be stateful and can manage side-effects. 
 * React provides a bunch of standard in-built hooks
 * E.g `useState` - To manage states. Returns a stateful value and an updater function to update it.
-* Hooks are only available after version 16.8.0
+
 
 ## Advantages
 The functional component doesn't need to be compiled like Class so bundle size is less. 
