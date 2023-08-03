@@ -21,7 +21,10 @@ The useEffect hook takes two arguments - callback function, array of dependencie
 ## Do you see the useEffect is loading twice?
 * If you notice the useEffect is called twice as the component renders
 * The reason is in the dev server React strict mode mounts the server twice
-* Go to `main.jsx` or `index.js` and have the below code
+* This will not happen in production environment, it just happens in dev environment
+* This is intentionally added by react team, and recommended not to switch off.
+* For demo purpose we can comment and see. Go to `main.jsx` or `index.js` and have the below code
+
 ```js
 ReactDOM.createRoot(document.getElementById('root')).render(
   <App />
@@ -259,3 +262,113 @@ function MyComponent() {
 
 export default MyComponent;
 ```
+
+
+***
+## Primitives vs Nonprimitives
+
+### 1. Primitive data types
+* When we use primitive data types like number, string, boolean etc in the dependency array then it will work correctly.
+* The reason is javascript handles it as pass by value. 
+
+```js
+import { useEffect, useState } from "react";
+
+const PrimitiveCounter = () => {
+  const [count, setCount] = useState(0);
+  const [count1, setCount1] = useState(0);
+
+  useEffect(() => {
+    console.log(count);
+  }, [count]);
+
+  return (
+    <>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Click Me</button>
+      <p>Count: {count1}</p>
+      <button onClick={() => setCount1(count1 + 1)}>Click Me Second</button>
+    </>
+  );
+};
+
+export default PrimitiveCounter;
+```
+
+### 2. Non Primitive data types
+* The useEffect will behave differently with non primitive data types like arrays or object
+* It will run the use effect function even though there are no changes
+* This is because the non primitive data types use values by reference logic.
+* In the below example, once we set the name and click add the use effect will run once which is correct
+* However without changing the name, it will run the useEffect every time we click on the select button
+
+```js
+import { useEffect, useState } from "react";
+
+const NonPrimitive = () => {
+  const [name, setName] = useState("");
+  const [state, setState] = useState({
+    name: "",
+    selected: false,
+  });
+
+  useEffect(() => {
+    console.log("The state has changed");
+  }, [state]);
+
+  const handleAddName = () => {
+    setState((prev) => ({ ...prev, name }));
+  };
+
+  const handleSelect = () => {
+    setState((prev) => ({ ...prev, selected: true }));
+  };
+
+  return (
+    <>
+      <p>{JSON.stringify(state)}</p>
+      <input type="text" onChange={(e) => setName(e.target.value)} />
+      <button onClick={handleAddName}>Add Name</button>
+      <button onClick={handleSelect}>Select</button>
+    </>
+  );
+};
+
+export default NonPrimitive;
+```
+
+### 3. The solution
+We can solve the problem we observe with non primitive data types in different ways
+
+**Using useMemo Hook** 
+* Using useMemo we can memorize the data and then use that variable in useEffect
+* If the object has more fields also, it will track only the changes to name & selected as we have specified that in useMemo
+```js
+const user = useMemo(
+    () => ({
+      name: state.name,
+      selected: state.selected,
+    }),
+    [state.name, state.selected]
+  );
+
+  useEffect(() => {
+    console.log("The state has changed");
+  }, [user]);
+```
+
+**Specifying variables directly**
+* Instead of adding the object as dependency, we can specify every individual variable directly.
+
+```js
+ useEffect(() => {
+    console.log("The state has changed");
+  }, [state.name, state.selected]);
+```
+
+
+## Summary
+* First the component gets rendered and then the `useEffect` runs
+* The useEffect runs on each render (if dependency is not provided)
+* If we provide dependency then it runs once at the beginning and then only when the dependency changes.
+* if we want to run only once, then provide empty array in the dependency.
