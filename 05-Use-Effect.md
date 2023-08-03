@@ -169,20 +169,50 @@ export default BasicEffect;
 
 ***
 
-# Run useEffect with cleanup
-lets see why do we need a cleanup function
+# UseEffect with cleanup
 
+### Why cleanup is needed?
+Lets see why do we need a cleanup function. 
+* The below code will run for infinity
 
+```js
+import { useEffect, useState } from "react";
 
+const NeedForCleanup = () => {
+  const [number, setNumber] = useState(0);
+
+  useEffect(() => {
+    console.log("effect");
+    setInterval(() => {
+      setNumber(number + 1);
+    }, 1000);
+  }, [number]);
+
+  return <h1>{number}</h1>;
+};
+
+export default NeedForCleanup;
+```
+The better approach is to update using previous value. 
+* However this is also not the best way.
+* If we type something in the h1 after the number we can observe it's getting weird.
+
+```js
+  useEffect(() => {
+    console.log("effect");
+    setInterval(() => {
+      setNumber((prev) => prev + 1);
+    }, 1000);
+  }, []);
+```
+
+### Using the cleanup 
 * We can specify a cleanup function that will be called when the component unmounts 
 * or when the effect is re-run due to a change in dependencies.
 * The cleanup function is an optional second argument to the useEffect hook
 * and it should be a function that returns nothing. 
 * The purpose of this function is to clean up any resources that were created by the effect.
-
-### Basic Example
-* The cleanup function will be called when the component unmounts or when the effect is re-run.
-* It's important to note that if you don't provide a cleanup function, your effect will continue to run even after the component unmounts.
+* It's important to note that if we don't provide a cleanup function, your effect will continue to run even after the component unmounts.
 * This can lead to memory leaks and other issues, so it's important to always provide a cleanup function when using useEffect.
 
 ```js
