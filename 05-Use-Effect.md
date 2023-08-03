@@ -165,7 +165,15 @@ const BasicEffect = () => {
 export default BasicEffect;
 ``` 
 
-## 3. Run useEffect with cleanup
+
+
+***
+
+# Run useEffect with cleanup
+lets see why do we need a cleanup function
+
+
+
 * We can specify a cleanup function that will be called when the component unmounts 
 * or when the effect is re-run due to a change in dependencies.
 * The cleanup function is an optional second argument to the useEffect hook
@@ -265,7 +273,7 @@ export default MyComponent;
 
 
 ***
-## Primitives vs Nonprimitives
+# Primitives vs Nonprimitives
 
 ### 1. Primitive data types
 * When we use primitive data types like number, string, boolean etc in the dependency array then it will work correctly.
