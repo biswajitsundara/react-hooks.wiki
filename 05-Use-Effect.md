@@ -165,91 +165,6 @@ const BasicEffect = () => {
 export default BasicEffect;
 ``` 
 
-
-
-***
-
-# UseEffect with cleanup
-
-### Why cleanup is needed?
-Lets see why do we need a cleanup function. 
-* The below code will run for infinity
-
-```js
-import { useEffect, useState } from "react";
-
-const NeedForCleanup = () => {
-  const [number, setNumber] = useState(0);
-
-  useEffect(() => {
-    console.log("effect");
-    setInterval(() => {
-      setNumber(number + 1);
-    }, 1000);
-  }, [number]);
-
-  return <h1>{number}</h1>;
-};
-
-export default NeedForCleanup;
-```
-The better approach is to update using previous value. 
-* However this is also not the best way.
-* If we type something in the h1 after the number we can observe it's getting weird.
-
-```js
-  useEffect(() => {
-    console.log("effect");
-    setInterval(() => {
-      setNumber((prev) => prev + 1);
-    }, 1000);
-  }, []);
-```
-
-### Using the cleanup 
-* We can specify a cleanup function that will be called when the component unmounts 
-* or when the effect is re-run due to a change in dependencies.
-* The cleanup function is an optional second argument to the useEffect hook
-* and it should be a function that returns nothing. 
-* The purpose of this function is to clean up any resources that were created by the effect.
-* It's important to note that if we don't provide a cleanup function, your effect will continue to run even after the component unmounts.
-* This can lead to memory leaks and other issues, so it's important to always provide a cleanup function when using useEffect.
-
-```js
-import { React, useEffect, useState} from "react";
-
-const EffectCleanup = () => {
-
-  const [data, setData] = useState('on');
-
-  function toggle (){
-    data == 'on' ? setData('off') : setData('on')
-    console.log(data);
-  }
- 
-  useEffect(() => {
-    // This is the effect function
-    console.log('Effect ran');
-
-    // This is the cleanup function
-    return () => {
-      console.log('Cleanup ran');
-    };
-
-  },[data]);
-
- 
-  return (
-    <div>
-      <h1>Hello World</h1>
-      <button onClick={()=>toggle()}>Click me</button>
-    </div>
-  );
-};
-
-export default EffectCleanup;
-```
-
 ### Real time Example
 * Let's say that you want to clean up the effect and cancel the API request if the component unmounts before the request has completed. 
 * In this example, we create an AbortController to be able to cancel the API request if the component unmounts before the request has completed.
@@ -303,9 +218,112 @@ export default MyComponent;
 
 
 ***
+
+# UseEffect with cleanup
+
+### Why cleanup is needed?
+Lets see why do we need a cleanup function. 
+* The below code will run for infinity
+
+```js
+import { useEffect, useState } from "react";
+
+const NeedForCleanup = () => {
+  const [number, setNumber] = useState(0);
+
+  useEffect(() => {
+    console.log("effect");
+    setInterval(() => {
+      setNumber(number + 1);
+    }, 1000);
+  }, [number]);
+
+  return <h1>{number}</h1>;
+};
+
+export default NeedForCleanup;
+```
+The better approach is to update using previous value. 
+* However this is also not the best way.
+* If we type something in the h1 after the number we can observe it's getting weird.
+
+```js
+  useEffect(() => {
+    console.log("effect");
+    setInterval(() => {
+      setNumber((prev) => prev + 1);
+    }, 1000);
+  }, []);
+```
+
+### Using the cleanup 
+* We can specify a cleanup function that will be called when the component unmounts 
+* or when the effect is re-run due to a change in dependencies.
+* The cleanup function is an optional second argument to the useEffect hook
+* and it should be a function that returns nothing. 
+* The purpose of this function is to clean up any resources that were created by the effect.
+* It's important to note that if we don't provide a cleanup function, your effect will continue to run even after the component unmounts.
+* This can lead to memory leaks and other issues, so it's important to always provide a cleanup function when using useEffect.
+
+
+we can add cleanup to the same previous example
+```js
+useEffect(() => {
+    console.log("effect");
+    const interval = setInterval(() => {
+      setNumber((prev) => prev + 1);
+    }, 1000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
+```
+
+* We can observe from the below example, cleanup runs first the second time & then effect runs.
+
+### Toggle Example
+```js
+import { React, useEffect, useState } from "react";
+
+const CleanupToggle = () => {
+  const [toggle, setToggle] = useState(false);
+
+  function handleToggle() {
+    toggle === true ? setToggle(false) : setToggle(true);
+    console.log(toggle);
+  }
+
+  useEffect(() => {
+    // This is the effect function
+    console.log("Effect ran");
+
+    // This is the cleanup function
+    return () => {
+      console.log("Cleanup function is being executed");
+      console.log("Cleanup ran");
+      console.log("Cleanup completed");
+    };
+  }, [toggle]);
+
+  return (
+    <div>
+      <h1>
+        I am <span>{toggle ? "Married" : "UnMarried"}</span>
+      </h1>
+      <button onClick={() => handleToggle()}>Click me</button>
+    </div>
+  );
+};
+
+export default CleanupToggle;
+```
+
+
+***
 # Primitives vs Nonprimitives
 
-### 1. Primitive data types
+### Primitive data types
 * When we use primitive data types like number, string, boolean etc in the dependency array then it will work correctly.
 * The reason is javascript handles it as pass by value. 
 
@@ -333,7 +351,7 @@ const PrimitiveCounter = () => {
 export default PrimitiveCounter;
 ```
 
-### 2. Non Primitive data types
+### Non Primitive data types
 * The useEffect will behave differently with non primitive data types like arrays or object
 * It will run the use effect function even though there are no changes
 * This is because the non primitive data types use values by reference logic.
@@ -375,7 +393,7 @@ const NonPrimitive = () => {
 export default NonPrimitive;
 ```
 
-### 3. The solution
+### The solution
 We can solve the problem we observe with non primitive data types in different ways
 
 **Using useMemo Hook** 
@@ -405,7 +423,7 @@ const user = useMemo(
 ```
 
 
-## Summary
+# Summary
 * First the component gets rendered and then the `useEffect` runs
 * The useEffect runs on each render (if dependency is not provided)
 * If we provide dependency then it runs once at the beginning and then only when the dependency changes.
