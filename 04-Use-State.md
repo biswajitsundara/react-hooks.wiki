@@ -267,6 +267,9 @@ return 4;
 })
 ```
 
+# 7. Undefined State Problem
+
+
 ## Use State Rules
 <b>useState inside blocks</b>
 * useState can't be placed in any code blocks. It should be at the top without any logic over it.
