@@ -268,7 +268,33 @@ return 4;
 ```
 
 # 7. Undefined State Problem
+Most of the times when we have undefined state and access to any value it will throw error and we will see a blank page.
 
+### Accessing value from undefined state
+**The problem**
+```js
+import { useState } from "react";
+
+const Demo = () => {
+  const [user, setUser] = useState();
+
+  return (
+    <>
+      Username: <span>{user.name}</span>
+    </>
+  );
+};
+
+export default Demo;
+```
+**The Solution**
+```js
+//Use optional operator (recommended)
+Username: <span>{user?.name}</span>
+
+//We can add a condition also
+Username: <span>{user && user.name}</span>
+```
 
 ## Use State Rules
 <b>useState inside blocks</b>
