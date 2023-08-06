@@ -44,7 +44,7 @@ const BasicState = () => {
 export default BasicState;
 ```
 
-## 1. Basic State Example
+# 1. Basic State Example
 * Here we define a Counter component that uses the `useState` hook to keep track of the count. The initial state value is 0. 
 * We use `setCount` to update the count when the user clicks the "Increment" button.
 * The `handleIncrement` function is called when the button is clicked and updates the state.
@@ -128,7 +128,7 @@ export default Problem;
   };
 ```
 
-## 3. Use State with Objects
+# 3. Use State with Objects
 * If we want to manage an object state, we can pass an object as the initial state 
 * and use the `setState` function to update individual properties of the object
 * If we simply update `setPerson({name: 'Jane'})` then it will update the name field but remove the age property
@@ -173,8 +173,61 @@ const [name, setName] = useState('John Doe')
 const [age, setAge] = useState(0)
 ```
 
+### Form Example
+Let's say we have a form with similar input elements, how can we handle using state objects.
+* For simple forms with similar elements this is ok
+* However for complex forms with different inputs and states, we need to use useReducer or redux tool kit
+```js
+import { useState } from "react";
 
-## 4. Use State with Array
+const WithObject = () => {
+  const [data, setData] = useState();
+
+  const inputHandler = (e) => {
+    console.log(e.target.value);
+    setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  return (
+    <>
+      <p>{JSON.stringify(data)}</p>
+      <form>
+        <input
+          type="text"
+          name="name"
+          onChange={inputHandler}
+          placeholder="Enter Name"
+        />
+        <input
+          type="text"
+          name="username"
+          onChange={inputHandler}
+          placeholder="Enter User Name"
+        />
+        <input
+          type="text"
+          name="email"
+          onChange={inputHandler}
+          placeholder="Enter Email"
+        />
+        <input
+          type="text"
+          name="password"
+          onChange={inputHandler}
+          placeholder="Enter Password"
+        />
+
+        <button>Submit</button>
+      </form>
+    </>
+  );
+};
+
+export default WithObject;
+```
+
+
+# 4. Use State with Array
 * If we want to manage an array state, we can pass an array as the initial state and use the `setState` function to update the array.
 * The initial state can be an empty array like `const [items, setItems] = useState([]);`
 * If we set the state variable with only one value then it will override e.g `setItems(["grape"]);` will display only grape
@@ -204,7 +257,7 @@ const StateWithArray = () => {
 export default StateWithArray;
 ```
 
-## 5. Use State with Boolean types
+# 5. Use State with Boolean types
 Lets say we want to render a message component while loading and then when its loaded load the actual component.
 
 ```js
@@ -249,7 +302,7 @@ const Loading = () => {
 export default Loading;
 ```
 
-## 6. Use State with Initial Value
+# 6. Use State with Initial Value
 * useState hook allows initial value/ state to be defined. 
 * 4 - is the initial state, or the initial value of "count"
 * count is the state variable
@@ -270,7 +323,7 @@ return 4;
 # 7. Undefined State Problem
 Most of the times when we have undefined state and access to any value it will throw error and we will see a blank page.
 
-### Accessing value from undefined state
+### i) Accessing value from undefined state
 **The problem**
 ```js
 import { useState } from "react";
@@ -295,6 +348,40 @@ Username: <span>{user?.name}</span>
 //We can add a condition also
 Username: <span>{user && user.name}</span>
 ```
+
+### ii) Define Blank State
+We can define the blank states like useState('') for string, useState([]) for array and useState({}) for objects
+* However there will still be problem for our example
+* This will error for the images[1] property
+```js
+import { useState } from "react";
+
+const DefineBlankState = () => {
+  const [user, setUser] = useState({});
+
+  return (
+    <>
+      Username: <span>{user.name}</span>
+      Hobbies: <span>{user.images[1]}</span>
+    </>
+  );
+};
+
+export default DefineBlankState;
+```
+**The solution**
+<br>The correct approach is the below for objects
+```js
+
+const DefineBlankState = () => {
+  const [user, setUser] = useState({
+    username: "",
+    email: "",
+    images: [],
+  });
+}
+```
+
 
 ## Use State Rules
 <b>useState inside blocks</b>
