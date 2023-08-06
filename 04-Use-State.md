@@ -381,7 +381,110 @@ const DefineBlankState = () => {
   });
 }
 ```
+# 8. Working with derived state
+Ideally we should use state management tools to manage derived states
+* However if for something simple, we need to use `useState` we need to be cautious.
+* Let's look into the example below, it will not update the quantity field once it's selected.
+```js
+import { useState } from "react";
 
+const DerivedState = () => {
+  const [products, setProducts] = useState([
+    { id: 1, title: "black t shirt", quantity: 1 },
+    { id: 2, title: "blue Jeans", quantity: 1 },
+    { id: 3, title: "kurtas", quantity: 1 },
+  ]);
+
+  const [selectedProduct, setSelectedProduct] = useState();
+
+  const selectProductHandler = (id) => {
+    const product = products.find((p) => p.id == id);
+    setSelectedProduct(product);
+  };
+
+  const incrementHandler = (id) => {
+    setProducts((prev) => {
+      return prev.map((product) => {
+        if (product.id === id) {
+          return { ...product, quantity: product.quantity + 1 };
+        } else {
+          return product;
+        }
+      });
+    });
+  };
+
+  return (
+    <>
+      <p>
+        {selectedProduct?.title} {selectedProduct?.quantity}
+      </p>
+      {products.map((product) => (
+        <div key={product.id}>
+          {product.title} {product.quantity}
+          <button onClick={() => selectProductHandler(product.id)}>
+            Choose
+          </button>
+          <button onClick={() => incrementHandler(product.id)}>+</button>
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default DerivedState;
+```
+**The solution**
+```js
+import { useState } from "react";
+
+const DerivedState = () => {
+  const [products, setProducts] = useState([
+    { id: 1, title: "black t shirt", quantity: 1 },
+    { id: 2, title: "blue Jeans", quantity: 1 },
+    { id: 3, title: "kurtas", quantity: 1 },
+  ]);
+
+  const [selectedId, setSelectedId] = useState();
+  const selectedProduct = products.find((p) => p.id == selectedId);
+
+  const selectProductHandler = (id) => {
+    setSelectedId(id);
+  };
+
+  const incrementHandler = (id) => {
+    setProducts((prev) => {
+      return prev.map((product) => {
+        if (product.id === id) {
+          return { ...product, quantity: product.quantity + 1 };
+        } else {
+          return product;
+        }
+      });
+    });
+  };
+
+  return (
+    <>
+      <p>
+        {selectedProduct?.title} {selectedProduct?.quantity}
+      </p>
+      {products.map((product) => (
+        <div key={product.id}>
+          {product.title} {product.quantity}
+          <button onClick={() => selectProductHandler(product.id)}>
+            Choose
+          </button>
+          <button onClick={() => incrementHandler(product.id)}>+</button>
+        </div>
+      ))}
+    </>
+  );
+};
+
+export default DerivedState;
+
+```
 
 ## Use State Rules
 <b>useState inside blocks</b>
@@ -395,7 +498,7 @@ if(true){
 }
 ```
 <b>useState Execution</b>
-<br>useState hook executes in the same order
+* useState hook executes in the same order
 
 ```js
 useState() -- executes first
