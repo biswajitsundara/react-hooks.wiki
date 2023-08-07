@@ -302,11 +302,60 @@ const ParentComponent = () => {
 };
 
 export default ParentComponent;
-
 ```
 
+# 6. Alternate Approach
+The memoization is useful however we shouldn't use it everywhere.
+* Memoization stores the values in the memory
+* So excessive usage of it will lead to memory and performance issue.
+* We should find alternate ways to handle things and only if something is really expensive and we need to re-render sometimes then we should go for memoization.
+* In the below example we have split the code and the `ExpensiveComponent` will render only once.
 
-## Summary
+```js
+import { useState } from "react";
+import ExpensiveComponent from "./ExpensiveComponent";
+
+const AltComponent = () => {
+  const [backgroundColor, setBackgroundColor] = useState("");
+
+  console.log("Component re rendered");
+
+  return (
+    <>
+      <BgProvider>
+        <ExpensiveComponent />
+      </BgProvider>
+    </>
+  );
+};
+
+export default AltComponent;
+
+const BgProvider = ({ children }) => {
+  const [backgroundColor, setBackgroundColor] = useState("");
+
+  return (
+    <div style={{ backgroundColor }}>
+      <input
+        type="text"
+        onChange={(e) => setBackgroundColor(e.target.value)}
+        placeholder="enter a text"
+      />
+      {children}
+    </div>
+  );
+};
+```
+* In the userType solution also, useMemo is not really required. 
+* We can check directly in the useEffect hook.
+* If it's a really large object then may be we can go with useMemo.
+```js
+useEffect(() => {
+    console.log("user type has change");
+  }, [userType.age, userType.citizen]);
+```
+
+# Summary
 * Think of memoization as caching a value so that it does not need to be recalculated. 
 * The useMemo Hook only runs when one of its dependencies update.
 * useMemo is a React hook that is used for optimizing the performance of a component
