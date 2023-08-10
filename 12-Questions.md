@@ -15,4 +15,35 @@ The hooks feature was introduced in React 16.8 which allowed the functional comp
 * **Understand functional update** - Pass a function to useState while updating the state from previous, this will help avoiding race conditions, stale state.
 * **Don't mix hooks and classes** - In the same component avoid mixing class component features with hooks. If we are migrating from class to functional components then it has to be fully functional component
 
+### 3. Which hook is used to implement life cycle methods in functional components?
+The `useEffect` hook is used to implement the life cycle methods
+* **componentDidMount** - To perform some action once the component is mounted. useEffect with empty dependency does the same by ensuring it run only once after the initial render.
+```js
+useEffect(() => {
+  // Code to run after the component mounts
+}, []);
+```
+* **componentDidUpdate** - To perform some action when component updates. useEffect with dependency array containing the states, prop values to track does the same. It runs whenever any of the dependencies change.
+```js
+useEffect(() => {
+  // Code to run whenever the component updates
+}, [dependency1, dependency2]);
+```
+* **componentWillUnmount** - To cleanup resources or perform actions before component unmounts. We can return a cleanup function from useEffect to do the same.
+```js
+useEffect(() => {
+  // Code to run when the component mounts
+
+  return () => {
+    // Code to clean up before the component unmounts
+  };
+}, []);
+```
  
+* syntax of use state hook
+* list down the differences between useContext & useReducer hook
+* List out the hooks used for optimization
+* what do you mean by custom hooks and when to use it?
+* Shared states between components utilizing the same hook
+* how can I use react useEffect to call the loading function just once
+* List down the difference between useState vs useRef hook
