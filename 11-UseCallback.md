@@ -6,53 +6,92 @@
 * They are particularly useful when dealing with components that rely on reference equality of functions.
 
 ## The problem
-We will observe the Todos component is re rendered if we click on the counter
-* There's no relation of the counter with the Todos component
-* However since both the things are part of the same component
-* For counter state change, it will re render the Todos also which is unnecessary
+We have a Counter component that takes a value, increment function, children as props. 
+* When the "Increment" button is clicked, the corresponding value is incremented. 
+* We will observe the Counter component is called twice if we click any one Age /Salary button
+* Since the increment functions (incrementAge, incrementSalary) are created new each time App renders
+* The functions are passed as props to `Counter` means that every time App re-renders, the increment functions get recreated.
+* This leads to unnecessary re-renders of the `Counter` component, even if its value prop hasn't changed. 
+* This is due to referential equality. For example in javascript `a= function(){x=5}` & `b= function(){x=5}` are not the same.
 ```js
-import { useState } from "react";
+import React, { useState, useCallback } from "react";
 
-const Todos = ({ todos, addTodo }) => {
-  console.log("Child render");
-
+const Counter = React.memo(({ value, increment, children }) => {
+  console.log("Rendering Counter For " + children);
   return (
-    <>
-      <h2>My Todos</h2>
-      {todos.map((todo, index) => {
-        return <p key={index}>{todo + index}</p>;
-      })}
-      <button onClick={addTodo}>Add Todo</button>
-    </>
+    <div>
+      <h2>{value}</h2>
+      <button onClick={increment}>{children}</button>
+    </div>
   );
-};
+});
 
-const UseCallBackDemo = () => {
-  const [count, setCount] = useState(0);
-  const [todos, setTodos] = useState([]);
+const UseCallBackHook = () => {
+  const [age, setAge] = useState(0);
+  const [salary, setSalary] = useState(0);
 
-  const increment = () => {
-    setCount(count + 1);
+  const incrementAge = () => {
+    setAge(age + 1);
   };
 
-  const addTodos = () => {
-    setTodos((prev) => [...prev, "New Entry"]);
+  const incrementSalary = () => {
+    setSalary(salary + 1);
   };
 
   return (
-    <>
-      <Todos todos={todos} addTodo={addTodos} />
-
-      <hr />
-
-      <div>
-        <h2>Count : {count}</h2>
-        <button onClick={increment}>+</button>
-      </div>
-    </>
+    <div>
+      <Counter value={age} increment={incrementAge}>
+        Age +
+      </Counter>
+      <Counter value={salary} increment={incrementSalary}>
+        Salary +
+      </Counter>
+    </div>
   );
 };
 
-export default UseCallBackDemo;
+export default UseCallBackHook;
+```
+## The Solution
+The solution is we will have to tell react if the value prop hasn`t changed, don't renew the old functions.
+
+```js
+import React, { useState, useCallback } from "react";
+
+const Counter = React.memo(({ value, increment, children }) => {
+  console.log("Rendering Counter For " + children);
+  return (
+    <div>
+      <h2>{value}</h2>
+      <button onClick={increment}>{children}</button>
+    </div>
+  );
+});
+
+const UseCallBackHook = () => {
+  const [age, setAge] = useState(0);
+  const [salary, setSalary] = useState(0);
+
+    const incrementAge = useCallback(() => {
+      setAge(age + 1);
+    }, [age]);
+
+    const incrementSalary = useCallback(() => {
+      setSalary(salary + 1);
+    }, [salary]);
+
+  return (
+    <div>
+      <Counter value={age} increment={incrementAge}>
+        Age +
+      </Counter>
+      <Counter value={salary} increment={incrementSalary}>
+        Salary +
+      </Counter>
+    </div>
+  );
+};
+
+export default UseCallBackHook;
 ```
 
