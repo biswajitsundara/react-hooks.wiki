@@ -40,7 +40,14 @@ useEffect(() => {
 }, []);
 ```
  
-* syntax of use state hook
+### 4. What is the syntax of useState hook?
+The syntax is as below
+```js
+import React, { useState } from 'react';
+// const [stateVariable, setStateFunction] = useState(initialValue);
+const [count, setCount] = useState(0); // Example usage
+```
+
 * list down the differences between useContext & useReducer hook
 * List out the hooks used for optimization
 * what do you mean by custom hooks and when to use it?
