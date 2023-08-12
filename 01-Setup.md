@@ -38,3 +38,7 @@ C:\Documents\git-codes><b> npm run dev</b>
 import '../node_modules/react-bootstrap/dist/react-bootstrap/'
 import '../node_modules/bootstrap/dist/css/bootstrap.css'
 </pre>
+
+## Plugins
+* Use ESLint plugin for hooks `eslint-plugin-react-hooks` 
+* It will catch common mistakes and maintain consistency.
